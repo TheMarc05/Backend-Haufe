@@ -7,6 +7,7 @@ import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger.js";
 import TaskRoutes from "./routes/task.routes.js";
 import { celebrateErrors } from "./middlewares/validation.js";
+import { correlationId } from "./middlewares/correlationId.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json()); // body parser for JSON
 
 // Use logger as the first middleware
 app.use(requestLogger);
+app.use(correlationId);
 
 // Health check endpoint
 app.get("/health", (req, res) => {
